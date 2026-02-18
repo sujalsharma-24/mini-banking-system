@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit - Mini Banking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <i class="fa-solid fa-landmark"></i> Mini <span>Banking</span>
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="/"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+            <li><a href="/create-account"><i class="fa-solid fa-user-plus"></i> New Account</a></li>
+            <li><a href="/deposit" class="active"><i class="fa-solid fa-circle-arrow-down"></i> Deposit</a></li>
+            <li><a href="/withdraw"><i class="fa-solid fa-circle-arrow-up"></i> Withdraw</a></li>
+            <li><a href="/transfer"><i class="fa-solid fa-right-left"></i> Transfer</a></li>
+            <li><a href="/transactions"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1><i class="fa-solid fa-circle-arrow-down"></i> Deposit Money</h1>
+            <p>Add funds to an existing account.</p>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i> <span th:text="${successMessage}"></span>
+        </div>
+        <div th:if="${errorMessage}" class="alert alert-error">
+            <i class="fa-solid fa-circle-exclamation"></i> <span th:text="${errorMessage}"></span>
+        </div>
+
+        <div class="card" style="max-width: 520px;">
+            <div class="card-header"><i class="fa-solid fa-circle-arrow-down"></i> Deposit Details</div>
+            <div class="card-body">
+                <form action="/deposit" method="post">
+                    <div class="form-group">
+                        <label class="form-label" for="accountNumber"><i class="fa-solid fa-credit-card"></i> Account
+                            Number</label>
+                        <input type="text" id="accountNumber" name="accountNumber" class="form-control"
+                            placeholder="e.g. ACC123456789" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="amount"><i class="fa-solid fa-indian-rupee-sign"></i> Amount
+                            (Rs.)</label>
+                        <input type="number" id="amount" name="amount" class="form-control" placeholder="e.g. 1000"
+                            min="1" step="0.01" required>
+                    </div>
+
+                    <hr class="divider">
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fa-solid fa-circle-arrow-down"></i> Deposit
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

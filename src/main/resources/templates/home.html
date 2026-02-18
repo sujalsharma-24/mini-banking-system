@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mini Banking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <i class="fa-solid fa-landmark"></i> Mini <span>Banking</span>
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="/" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+            <li><a href="/create-account"><i class="fa-solid fa-user-plus"></i> New Account</a></li>
+            <li><a href="/deposit"><i class="fa-solid fa-circle-arrow-down"></i> Deposit</a></li>
+            <li><a href="/withdraw"><i class="fa-solid fa-circle-arrow-up"></i> Withdraw</a></li>
+            <li><a href="/transfer"><i class="fa-solid fa-right-left"></i> Transfer</a></li>
+            <li><a href="/transactions"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1>Dashboard</h1>
+            <p>Welcome to Mini Banking System. Manage all accounts from here.</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-users"></i> Total Accounts</div>
+                <div class="stat-value" th:text="${totalAccounts}">0</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="page-header" style="margin-top: 1.5rem;">
+            <h1 style="font-size:1.1rem;">Quick Actions</h1>
+        </div>
+        <div class="action-grid">
+            <a href="/create-account" class="action-card">
+                <span class="action-icon"><i class="fa-solid fa-user-plus"></i></span>
+                <span class="action-title">New Account</span>
+            </a>
+            <a href="/deposit" class="action-card">
+                <span class="action-icon"><i class="fa-solid fa-circle-arrow-down"></i></span>
+                <span class="action-title">Deposit</span>
+            </a>
+            <a href="/withdraw" class="action-card">
+                <span class="action-icon"><i class="fa-solid fa-circle-arrow-up"></i></span>
+                <span class="action-title">Withdraw</span>
+            </a>
+            <a href="/transfer" class="action-card">
+                <span class="action-icon"><i class="fa-solid fa-right-left"></i></span>
+                <span class="action-title">Transfer</span>
+            </a>
+            <a href="/transactions" class="action-card">
+                <span class="action-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+                <span class="action-title">History</span>
+            </a>
+            <a href="/account-details" class="action-card">
+                <span class="action-icon"><i class="fa-solid fa-id-card"></i></span>
+                <span class="action-title">Account Details</span>
+            </a>
+        </div>
+
+        <!-- All Accounts Table -->
+        <div class="card">
+            <div class="card-header"><i class="fa-solid fa-users"></i> All Accounts</div>
+            <div class="card-body" style="padding: 0;">
+                <div th:if="${accounts == null or #lists.isEmpty(accounts)}" class="empty-state">
+                    <p>No accounts found. Create your first account to get started.</p>
+                    <a href="/create-account" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Create
+                        Account</a>
+                </div>
+                <div class="table-wrapper" th:if="${accounts != null and !#lists.isEmpty(accounts)}">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Account Number</th>
+                                <th>Holder Name</th>
+                                <th>Email</th>
+                                <th>Balance (Rs.)</th>
+                                <th>Created On</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="account : ${accounts}">
+                                <td th:text="${account.accountNumber}">-</td>
+                                <td th:text="${account.holderName}">-</td>
+                                <td th:text="${account.email}">-</td>
+                                <td th:text="${#numbers.formatDecimal(account.balance, 1, 2)}">0.00</td>
+                                <td th:text="${#temporals.format(account.createdAt, 'dd MMM yyyy')}">-</td>
+                                <td>
+                                    <a th:href="@{/account-details(accountNumber=${account.accountNumber})}"
+                                        class="btn btn-secondary btn-sm"><i class="fa-solid fa-eye"></i> View</a>
+                                    <a th:href="@{/transactions(accountNumber=${account.accountNumber})}"
+                                        class="btn btn-primary btn-sm" style="margin-left:4px;"><i
+                                            class="fa-solid fa-clock-rotate-left"></i> History</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

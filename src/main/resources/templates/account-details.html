@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Details - Mini Banking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <i class="fa-solid fa-landmark"></i> Mini <span>Banking</span>
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="/"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+            <li><a href="/create-account"><i class="fa-solid fa-user-plus"></i> New Account</a></li>
+            <li><a href="/deposit"><i class="fa-solid fa-circle-arrow-down"></i> Deposit</a></li>
+            <li><a href="/withdraw"><i class="fa-solid fa-circle-arrow-up"></i> Withdraw</a></li>
+            <li><a href="/transfer"><i class="fa-solid fa-right-left"></i> Transfer</a></li>
+            <li><a href="/transactions"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1><i class="fa-solid fa-id-card"></i> Account Details</h1>
+            <p>Look up any account by its account number.</p>
+        </div>
+
+        <!-- Search Form -->
+        <div class="card" style="max-width: 520px; margin-bottom: 1.5rem;">
+            <div class="card-header"><i class="fa-solid fa-magnifying-glass"></i> Search Account</div>
+            <div class="card-body">
+                <form action="/account-details" method="get">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="accountNumber"><i class="fa-solid fa-credit-card"></i> Account
+                            Number</label>
+                        <div style="display: flex; gap: 0.75rem; align-items: flex-end;">
+                            <input type="text" id="accountNumber" name="accountNumber" class="form-control"
+                                placeholder="e.g. ACC123456789" required th:value="${param.accountNumber}">
+                            <button type="submit" class="btn btn-primary" style="white-space: nowrap;">
+                                <i class="fa-solid fa-magnifying-glass"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div th:if="${errorMessage}" class="alert alert-error">
+            <i class="fa-solid fa-circle-exclamation"></i> <span th:text="${errorMessage}"></span>
+        </div>
+
+        <!-- Account Details Card -->
+        <div class="card" th:if="${account != null}">
+            <div class="card-header"><i class="fa-solid fa-circle-user"></i> Account Information</div>
+            <div class="card-body">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label"><i class="fa-solid fa-hashtag"></i> Account Number</div>
+                        <div class="info-value" th:text="${account.accountNumber}">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label"><i class="fa-solid fa-user"></i> Account Holder</div>
+                        <div class="info-value" th:text="${account.holderName}">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label"><i class="fa-solid fa-envelope"></i> Email Address</div>
+                        <div class="info-value" th:text="${account.email}">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label"><i class="fa-solid fa-calendar-days"></i> Date Opened</div>
+                        <div class="info-value"
+                            th:text="${#temporals.format(account.createdAt, 'dd MMM yyyy, hh:mm a')}">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label"><i class="fa-solid fa-indian-rupee-sign"></i> Current Balance</div>
+                        <div class="info-value balance">Rs. <span
+                                th:text="${#numbers.formatDecimal(account.balance, 1, 2)}">0.00</span></div>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <a th:href="@{/transactions(accountNumber=${account.accountNumber})}" class="btn btn-primary">
+                        <i class="fa-solid fa-clock-rotate-left"></i> View Transaction History
+                    </a>
+                    <a href="/deposit" class="btn btn-secondary">
+                        <i class="fa-solid fa-circle-arrow-down"></i> Deposit
+                    </a>
+                    <a href="/withdraw" class="btn btn-secondary">
+                        <i class="fa-solid fa-circle-arrow-up"></i> Withdraw
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer - Mini Banking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <i class="fa-solid fa-landmark"></i> Mini <span>Banking</span>
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="/"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+            <li><a href="/create-account"><i class="fa-solid fa-user-plus"></i> New Account</a></li>
+            <li><a href="/deposit"><i class="fa-solid fa-circle-arrow-down"></i> Deposit</a></li>
+            <li><a href="/withdraw"><i class="fa-solid fa-circle-arrow-up"></i> Withdraw</a></li>
+            <li><a href="/transfer" class="active"><i class="fa-solid fa-right-left"></i> Transfer</a></li>
+            <li><a href="/transactions"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1><i class="fa-solid fa-right-left"></i> Transfer Money</h1>
+            <p>Move funds from one account to another instantly.</p>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i> <span th:text="${successMessage}"></span>
+        </div>
+        <div th:if="${errorMessage}" class="alert alert-error">
+            <i class="fa-solid fa-circle-exclamation"></i> <span th:text="${errorMessage}"></span>
+        </div>
+
+        <div class="card" style="max-width: 560px;">
+            <div class="card-header"><i class="fa-solid fa-right-left"></i> Transfer Details</div>
+            <div class="card-body">
+                <form action="/transfer" method="post">
+                    <div class="form-group">
+                        <label class="form-label" for="fromAccountNumber"><i
+                                class="fa-solid fa-arrow-right-from-bracket"></i> From Account Number</label>
+                        <input type="text" id="fromAccountNumber" name="fromAccountNumber" class="form-control"
+                            placeholder="Sender account number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="toAccountNumber"><i
+                                class="fa-solid fa-arrow-right-to-bracket"></i> To Account Number</label>
+                        <input type="text" id="toAccountNumber" name="toAccountNumber" class="form-control"
+                            placeholder="Receiver account number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="amount"><i class="fa-solid fa-indian-rupee-sign"></i> Amount
+                            (Rs.)</label>
+                        <input type="number" id="amount" name="amount" class="form-control" placeholder="e.g. 2000"
+                            min="1" step="0.01" required>
+                        <span class="form-hint">Sender must have sufficient balance. Cannot transfer to the same
+                            account.</span>
+                    </div>
+
+                    <hr class="divider">
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fa-solid fa-right-left"></i> Transfer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
